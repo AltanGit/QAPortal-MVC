@@ -1,0 +1,46 @@
+﻿@* Dosya: Views/Home/Index.cshtml *@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="p-5 mb-4 bg-white rounded-4 shadow-sm border">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge text-bg-primary mb-2 px-3 py-2 rounded-pill">Soru - Cevap Portalı</span>
+            <h1 class="display-6 fw-bold text-dark mb-3">Yazılım ve Teknoloji Topluluğu Bilgi Merkezi</h1>
+            <p class="lead text-muted mb-4">
+                ASP.NET Core MVC, Entity Framework Core Code-First ve Repository Pattern mimarisiyle geliştirilen modern Soru-Cevap Portalı.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-speedometer2 me-2"></i>Yönetim Paneline Git
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="alert alert-info py-2 px-3 mb-0">
+                        <i class="bi bi-check-circle me-2"></i>Üye olarak oturum açtınız. Admin paneline erişmek için yönetici hesabıyla giriş yapabilirsiniz.
+                    </span>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Giriş Yap / Admin Paneli
+                    </a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-dark btn-lg px-4">
+                        <i class="bi bi-person-plus me-2"></i>Yeni Hesap Oluştur
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="bg-light rounded-4 p-4 border">
+                <i class="bi bi-stack text-primary" style="font-size: 4rem;"></i>
+                <h5 class="fw-bold mt-2 mb-1">Ara Sınav Modülü</h5>
+                <p class="small text-muted mb-0">Cookie Yetkilendirme, Admin Dashboard, Tam CRUD ve Canlı AJAX İşlemleri</p>
+            </div>
+        </div>
+    </div>
+</div>

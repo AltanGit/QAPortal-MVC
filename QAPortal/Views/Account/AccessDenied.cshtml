@@ -1,0 +1,32 @@
+@* Dosya: Views/Account/AccessDenied.cshtml *@
+@{
+    ViewData["Title"] = "Eriþim Reddedildi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-7 col-lg-5 text-center">
+        <div class="card border-0 shadow-sm rounded-4 p-5">
+            <div class="mb-3">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger" style="width: 80px; height: 80px;">
+                    <i class="bi bi-shield-lock-fill fs-1"></i>
+                </span>
+            </div>
+            <h2 class="fw-bold text-dark">Eriþim Reddedildi (403)</h2>
+            <p class="text-muted mt-2 mb-4">
+                Bu sayfayý görüntülemek için <strong>Yönetici (Admin)</strong> yetkisine sahip olmanýz gerekmektedir.
+            </p>
+            <div class="d-flex justify-content-center gap-2">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-house me-1"></i>Ana Sayfa
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Farklý Hesapla Giriþ Yap
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+@* Dosya: Views/Account/Login.cshtml *@
+@model QAPortal.Models.ViewModels.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Giriþ Yap";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center align-items-center py-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="card-header bg-dark text-white text-center py-4">
+                <i class="bi bi-patch-question-fill fs-1 text-info"></i>
+                <h4 class="fw-bold mt-2 mb-1">QAPortal'a Giriþ Yap</h4>
+                <p class="text-white-50 small mb-0">Soru-Cevap ve Yönetim Platformu</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form asp-action="Login" asp-controller="Account" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="EmailOrUsername" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                            <input asp-for="EmailOrUsername" class="form-control" placeholder="admin@qaportal.com veya admin" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="EmailOrUsername" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Password" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label small"></label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Giriþ Yap
+                    </button>
+                </form>
+
+                <hr class="my-4" />
+
+                <div class="bg-light rounded-3 p-3 small text-muted mb-3">
+                    <div class="fw-semibold text-dark mb-1"><i class="bi bi-info-circle me-1 text-primary"></i>Demo Hesaplarý:</div>
+                    <div><strong>Admin:</strong> <code>admin@qaportal.com</code> / <code>Admin123!</code></div>
+                    <div><strong>Üye:</strong> <code>ahmet@qaportal.com</code> / <code>User123!</code></div>
+                </div>
+
+                <p class="text-center small mb-0">
+                    Hesabýnýz yok mu?
+                    <a asp-controller="Account" asp-action="Register" class="fw-semibold text-decoration-none">Hemen Kayýt Ol</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
